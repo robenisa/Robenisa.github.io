@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>CV Empresarial | Roberto</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --panel:#101824;
+      --panel-2:#0e141e;
+      --text:#e6edf6;
+      --muted:#a6b0bf;
+      --line:#223043;
+      --accent:#f9b233; /* ámbar industrial */
+      --accent-2:#19c37d; /* verde técnico */
+      --danger:#ff4d4d;
+      --shadow: 0 18px 40px rgba(0,0,0,.35);
+      --radius: 14px;
+      --max: 1100px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 12% -10%, rgba(249,178,51,.18), transparent 55%),
+        radial-gradient(900px 600px at 90% 10%, rgba(25,195,125,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg), #070a0f 65%, #06080c);
+      line-height:1.45;
+    }
+
+    /* Layout */
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 70px}
+    header{
+      display:grid;
+      grid-template-columns: 1.4fr .6fr;
+      gap:18px;
+      align-items:stretch;
+      margin-bottom:18px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.06);
+      border-top:1px solid rgba(249,178,51,.25);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, rgba(249,178,51,.09), transparent 45%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.04) 1px, transparent 1px, transparent 14px);
+      opacity:.45;
+      pointer-events:none;
+      mask-image: linear-gradient(180deg, black, transparent 60%);
+    }
+
+    .pad{padding:18px 18px}
+    .topbar{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      font-family:var(--mono);
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.02em;
+    }
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(16,24,36,.55);
+      backdrop-filter: blur(6px);
+    }
+    .dot{width:8px; height:8px; border-radius:99px; background:var(--accent)}
+    .dot.green{background:var(--accent-2)}
+    .dot.red{background:var(--danger)}
+
+    h1{margin:.25rem 0 0; font-size:32px; letter-spacing:.2px}
+    .subtitle{margin:.35rem 0 0; color:var(--muted); max-width:60ch}
+    .role{
+      display:inline-flex; gap:8px; align-items:center;
+      margin-top:10px;
+      font-family:var(--mono);
+      color:rgba(249,178,51,.95);
+      font-size:13px;
+    }
+    .role span{color:var(--muted)}
+    .cta{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;
+    }
+
+    a.btn, button.btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(16,24,36,.65);
+      color:var(--text);
+      border-radius:12px;
+      padding:10px 12px;
+      font-family:var(--mono);
+      font-size:13px;
+      text-decoration:none;
+      display:inline-flex; align-items:center; gap:10px;
+      cursor:pointer;
+      transition:.15s transform ease, .15s border-color ease, .15s background ease;
+    }
+    a.btn:hover, button.btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(249,178,51,.35);
+      background:rgba(16,24,36,.85);
+    }
+    .btn.primary{
+      border-color: rgba(249,178,51,.45);
+      background: linear-gradient(180deg, rgba(249,178,51,.20), rgba(16,24,36,.65));
+    }
+    .btn svg{width:16px; height:16px; opacity:.9}
+
+    /* Right header card */
+    .contact{
+      display:flex; flex-direction:column; gap:10px;
+      height:100%;
+      justify-content:space-between;
+    }
+    .kv{
+      display:grid;
+      grid-template-columns: 88px 1fr;
+      gap:10px 12px;
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+      padding-top:4px;
+    }
+    .kv b{color:var(--text); font-weight:600}
+    .kv a{color:var(--text); text-decoration:none; border-bottom:1px dashed rgba(249,178,51,.35)}
+    .kv a:hover{border-bottom-color:rgba(249,178,51,.75)}
+    .badge{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(14,20,30,.55);
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+    }
+    .badge strong{color:var(--text); font-weight:700}
+    .meter{
+      height:10px; border-radius:999px;
+      background:rgba(255,255,255,.06);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.05);
+      flex:1;
+    }
+    .meter > i{
+      display:block; height:100%;
+      width:72%;
+      background: linear-gradient(90deg, rgba(249,178,51,.95), rgba(25,195,125,.85));
+      border-right:1px solid rgba(0,0,0,.35);
+    }
+
+    /* Main grid sections */
+    main{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+      margin-top:14px;
+    }
+    @media (max-width: 940px){
+      header{grid-template-columns:1fr}
+      main{grid-template-columns:1fr}
+      .kv{grid-template-columns: 90px 1fr}
+    }
+
+    .section-title{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      padding:14px 18px;
+      border-bottom:1px solid rgba(255,255,255,.07);
+      background:linear-gradient(180deg, rgba(255,255,255,.02), transparent);
+      position:relative;
+      z-index:1;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:14px;
+      font-family:var(--mono);
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      color:rgba(249,178,51,.95);
+    }
+    .section-title .tag{
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:999px;
+      padding:6px 10px;
+      background:rgba(16,24,36,.55);
+    }
+
+    .content{padding:16px 18px 18px; position:relative; z-index:1}
+    .lead{margin:0 0 12px; color:var(--muted)}
+
+    .list{display:flex; flex-direction:column; gap:12px; margin:0; padding:0; list-style:none}
+    .item{
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:12px;
+      padding:12px 12px;
+      background:rgba(14,20,30,.55);
+    }
+    .item h3{
+      margin:0 0 6px;
+      font-size:14px;
+      letter-spacing:.2px;
+    }
+    .meta{
+      display:flex; flex-wrap:wrap; gap:8px 10px;
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+    .meta .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid rgba(255,255,255,.08);
+      padding:5px 8px;
+      border-radius:999px;
+      background:rgba(16,24,36,.45);
+    }
+    .meta .chip i{
+      width:8px; height:8px; border-radius:50%;
+      background:rgba(249,178,51,.85);
+      display:inline-block;
+    }
+    .bullets{
+      margin:0;
+      padding-left:18px;
+      color:rgba(230,237,246,.92);
+    }
+    .bullets li{margin:6px 0}
+
+    /* Portfolio grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:12px;
+    }
+    @media (max-width: 520px){
+      .grid{grid-template-columns:1fr}
+    }
+    .solution{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:12px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)),
+        radial-gradient(400px 200px at 0% 0%, rgba(249,178,51,.12), transparent 60%);
+      position:relative;
+      overflow:hidden;
+    }
+    .solution::after{
+      content:"";
+      position:absolute;
+      inset:-20px -20px auto auto;
+      width:90px; height:90px;
+      border-radius:18px;
+      background: rgba(249,178,51,.10);
+      transform: rotate(18deg);
+      border:1px solid rgba(249,178,51,.22);
+    }
+    .solution h4{margin:0 0 6px; font-size:14px}
+    .solution p{margin:0 0 10px; color:var(--muted); font-size:13px}
+    .kpis{display:flex; flex-wrap:wrap; gap:8px}
+    .kpi{
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:999px;
+      padding:6px 10px;
+      background:rgba(16,24,36,.55);
+    }
+    .kpi b{color:var(--text); font-weight:700}
+
+    footer{
+      margin-top:16px;
+      color:var(--muted);
+      font-family:var(--mono);
+      font-size:12px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      opacity:.95;
+    }
+
+    /* Print */
+    @media print{
+      body{background:#fff; color:#111}
+      .wrap{max-width:980px; padding:0}
+      .card{box-shadow:none; border-color:#ddd}
+      .section-title{background:#f5f5f5; border-bottom:1px solid #ddd}
+      .section-title h2{color:#111}
+      a.btn, button.btn{display:none !important}
+      .pill{border-color:#ddd; background:#f7f7f7; color:#333}
+      .meta, .kv{color:#333}
+      .solution, .item{background:#fff; border-color:#ddd}
+      .solution::after, .card::before{display:none}
+      footer{color:#333}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <!-- Perfil / Resumen -->
+      <section class="card">
+        <div class="pad">
+          <div class="topbar">
+            <span class="pill"><span class="dot"></span> CV Empresarial</span>
+            <span class="pill"><span class="dot green"></span> Operaciones & Ventas B2B</span>
+            <span class="pill"><span class="dot red"></span> Enfoque industrial</span>
+          </div>
+
+          <h1>Roberto <span style="color:rgba(249,178,51,.95);">[Apellido]</span></h1>
+          <div class="role">
+            Director / Gerente General <span>—</span> <span>Químicos industriales · Servicios · Manufactura</span>
+          </div>
+          <p class="subtitle">
+            Ejecutivo con enfoque en crecimiento rentable, estandarización comercial y ejecución operativa.
+            Experiencia en soluciones de limpieza industrial, inocuidad, procesos y desarrollo de propuestas de valor.
+          </p>
+
+          <div class="cta">
+            <a class="btn primary" href="#portafolio" title="Ir al portafolio">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3v18"/><path d="M7 8l5-5 5 5"/><path d="M7 16l5 5 5-5"/>
+              </svg>
+              Portafolio de soluciones
+            </a>
+            <a class="btn" href="#experiencia" title="Ir a experiencia">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 7h-9"/><path d="M14 17H5"/><path d="M20 17h-3"/><path d="M8 7H5"/><path d="M12 12H5"/><path d="M20 12h-6"/>
+              </svg>
+              Experiencia
+            </a>
+            <a class="btn" href="#habilidades" title="Ir a habilidades">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20l9-5-9-5-9 5 9 5z"/><path d="M12 12l9-5-9-5-9 5 9 5z"/>
+              </svg>
+              Capacidades
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacto / Datos -->
+      <aside class="card">
+        <div class="pad contact">
+          <div>
+            <div class="topbar">
+              <span class="pill"><span class="dot green"></span> Contacto</span>
+              <span class="pill"><span class="dot"></span> México</span>
+            </div>
+
+            <div class="kv" style="margin-top:10px">
+              <div>Tel:</div><div><b>[+52]</b> [tu número]</div>
+              <div>Email:</div><div><a href="mailto:tucorreo@dominio.com"><b>tucorreo@dominio.com</b></a></div>
+              <div>LinkedIn:</div><div><a href="#"><b>linkedin.com/in/usuario</b></a></div>
+              <div>Web:</div><div><a href="#"><b>tusitio.com</b></a></div>
+              <div>Ubicación:</div><div><b>CDMX</b> / Disponibilidad: <b>[Híbrido / Viajes]</b></div>
+            </div>
+          </div>
+
+          <div class="badge" title="Indicador visual de enfoque">
+            <strong>Enfoque</strong>
+            <div class="meter" aria-label="Enfoque">
+              <i></i>
+            </div>
+            <span>Comercial + Operación</span>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <main>
+      <!-- Experiencia -->
+      <section id="experiencia" class="card">
+        <div class="section-title">
+          <h2>Experiencia</h2>
+          <span class="tag">Últimos 10 años</span>
+        </div>
+        <div class="content">
+          <p class="lead">Reemplaza estos bloques con tu historial real (empresa, fechas, logros medibles).</p>
+          <ul class="list">
+            <li class="item">
+              <h3>Director General · [Empresa] — [Ciudad]</h3>
+              <div class="meta">
+                <span class="chip"><i></i> [2021]–[Actual]</span>
+                <span class="chip"><i></i> B2B · Industria</span>
+                <span class="chip"><i></i> Ventas técnicas</span>
+              </div>
+              <ul class="bullets">
+                <li>Implementé sistema de control comercial (pipeline, seguimiento, métricas) con disciplina semanal.</li>
+                <li>Optimicé mezcla de productos/servicios para mejorar margen y recurrencia.</li>
+                <li>Desarrollé propuestas por industria: alimentos, pecuaria, bebidas, metalmecánica.</li>
+              </ul>
+            </li>
+
+            <li class="item">
+              <h3>Gerente Comercial · [Empresa] — [Ciudad]</h3>
+              <div class="meta">
+                <span class="chip"><i></i> [2017]–[2021]</span>
+                <span class="chip"><i></i> Key Accounts</span>
+                <span class="chip"><i></i> Licitaciones</span>
+              </div>
+              <ul class="bullets">
+                <li>Construí cartera de cuentas industriales con enfoque en valor (ahorro, control de riesgo, cumplimiento).</li>
+                <li>Estandaricé cotización técnica, fichas, capacitación y argumentarios de ventas.</li>
+                <li>Reduje tiempos de respuesta comercial mediante plantillas y procesos.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Educación / Certificaciones -->
+      <section class="card">
+        <div class="section-title">
+          <h2>Educación & Certificaciones</h2>
+          <span class="tag">Credenciales</span>
+        </div>
+        <div class="content">
+          <ul class="list">
+            <li class="item">
+              <h3>[Licenciatura / Ingeniería] · [Universidad]</h3>
+              <div class="meta">
+                <span class="chip"><i></i> [Año]</span>
+                <span class="chip"><i></i> [Especialidad]</span>
+              </div>
+              <ul class="bullets">
+                <li>[Proyecto / logro relevante alineado a industria].</li>
+              </ul>
+            </li>
+            <li class="item">
+              <h3>Certificaciones</h3>
+              <ul class="bullets">
+                <li>[HACCP / Inocuidad / Seguridad industrial / Ventas técnicas / ISO, etc.]</li>
+                <li>[Curso de liderazgo / negociación / finanzas para no financieros].</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Habilidades -->
+      <section id="habilidades" class="card">
+        <div class="section-title">
+          <h2>Capacidades</h2>
+          <span class="tag">Stack ejecutivo</span>
+        </div>
+        <div class="content">
+          <ul class="list">
+            <li class="item">
+              <h3>Comercial & Estrategia</h3>
+              <ul class="bullets">
+                <li>Ventas consultivas B2B · cuentas clave · pricing · margen · forecast.</li>
+                <li>Diseño de propuestas de valor y paquetes por industria.</li>
+                <li>Indicadores: conversión, CAC, recurrencia, rotación de cartera.</li>
+              </ul>
+            </li>
+            <li class="item">
+              <h3>Operación & Calidad</h3>
+              <ul class="bullets">
+                <li>Estandarización de procesos · SOPs · control documental.</li>
+                <li>Seguridad e inocuidad: limpieza, desinfección, validación.</li>
+                <li>Gestión de proveedores y logística.</li>
+              </ul>
+            </li>
+            <li class="item">
+              <h3>Herramientas</h3>
+              <ul class="bullets">
+                <li>Excel/Sheets avanzado · CRM · reporteo semanal · plantillas de cotización.</li>
+                <li>Documentación técnica: fichas, protocolos, manuales.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Portafolio de Soluciones -->
+      <section id="portafolio" class="card">
+        <div class="section-title">
+          <h2>Portafolio de Soluciones</h2>
+          <span class="tag">Casos, paquetes, resultados</span>
+        </div>
+        <div class="content">
+          <p class="lead">
+            Esta sección está pensada para mostrar “lo que vendes” como soluciones completas (no solo productos).
+            Cambia títulos y KPIs por casos reales.
+          </p>
+
+          <div class="grid">
+            <article class="solution">
+              <h4>Programa integral de limpieza y desinfección</h4>
+              <p>Diagnóstico + selección química + capacitación + verificación. Ideal para plantas de alimentos/pecuaria.</p>
+              <div class="kpis">
+                <span class="kpi"><b>Entrega:</b> 2–4 semanas</span>
+                <span class="kpi"><b>Incluye:</b> SOP + bitácoras</span>
+                <span class="kpi"><b>KPI:</b> reprocesos ↓</span>
+              </div>
+            </article>
+
+            <article class="solution">
+              <h4>Control de grasa pesada en equipos y superficies</h4>
+              <p>Paquete de desengrase técnico con pruebas en sitio y ajuste de concentración/dosis por carga orgánica.</p>
+              <div class="kpis">
+                <span class="kpi"><b>Industria:</b> metalmecánica</span>
+                <span class="kpi"><b>KPI:</b> tiempo de paro ↓</span>
+                <span class="kpi"><b>Soporte:</b> visitas periódicas</span>
+              </div>
+            </article>
+
+            <article class="solution">
+              <h4>Plan de estandarización comercial (pipeline & seguimiento)</h4>
+              <p>Implementación de proceso de ventas: etapas, formatos, juntas, métricas, control de actividades.</p>
+              <div class="kpis">
+                <span class="kpi"><b>Cadencia:</b> semanal</span>
+                <span class="kpi"><b>KPI:</b> conversión ↑</span>
+                <span class="kpi"><b>Salida:</b> tablero</span>
+              </div>
+            </article>
+
+            <article class="solution">
+              <h4>Servicio especializado de lavado industrial</h4>
+              <p>Servicio completo (procedimiento, químicos, ejecución, evidencia). Útil para logística/transportes.</p>
+              <div class="kpis">
+                <span class="kpi"><b>Formato:</b> servicio</span>
+                <span class="kpi"><b>Evidencia:</b> fotos + checklist</span>
+                <span class="kpi"><b>KPI:</b> cumplimiento ↑</span>
+              </div>
+            </article>
+          </div>
+
+          <div style="margin-top:14px; font-family:var(--mono); color:var(--muted); font-size:12px;">
+            Tip: agrega 3–6 soluciones y en cada una pon al menos un KPI real (ahorro, tiempos, incidentes, cumplimiento, etc.).
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="y"></span> Roberto [Apellido] · CV Empresarial</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="pill"><span class="dot"></span> Industrial</span>
+        <span class="pill"><span class="dot green"></span> Resultados</span>
+        <span class="pill"><span class="dot red"></span> Operación</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Año automático
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click", e=>{
+        const id = a.getAttribute("href");
+        const el = document.querySelector(id);
+        if(!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:"smooth", block:"start"});
+        history.replaceState(null, "", id);
+      });
+    });
+  </script>
+</body>
+</html>
